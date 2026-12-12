@@ -1,0 +1,5 @@
+{
+  "baseline1000ClickToAXWallMs": 523,
+  "repaired10000ClickToAXWallMs": 521,
+  "definition": "UI click plus AX observation latency; includes SDK/storage/render; not deterministic CPU timing"
+}

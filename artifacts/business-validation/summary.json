@@ -1,0 +1,96 @@
+{
+  "evaluatedCases": 36,
+  "sizes": [
+    100,
+    1000,
+    5000,
+    10000
+  ],
+  "validCases": 20,
+  "blockedCases": 16,
+  "deterministicChecks": {
+    "files": 20,
+    "records": 80500,
+    "cells": 611800,
+    "mismatches": 0,
+    "accuracy": 1.0,
+    "checker": "Python csv.DictReader; exact ordered dictionaries; expected generated without product code"
+  },
+  "deliveredFiles": [
+    {
+      "file": "admin-100.browser.csv",
+      "rows": 100,
+      "bytes": 7311,
+      "mismatches": 0,
+      "exactMatch": true
+    },
+    {
+      "file": "admin-1000.browser.csv",
+      "rows": 1000,
+      "bytes": 73332,
+      "mismatches": 0,
+      "exactMatch": true
+    },
+    {
+      "file": "admin-10000.browser.csv",
+      "rows": 10000,
+      "bytes": 742353,
+      "mismatches": 0,
+      "exactMatch": true
+    },
+    {
+      "file": "admin-5000.browser.csv",
+      "rows": 5000,
+      "bytes": 370653,
+      "mismatches": 0,
+      "exactMatch": true
+    },
+    {
+      "file": "orders-1000-mixed.deska.csv",
+      "rows": 1000,
+      "bytes": 77455,
+      "mismatches": 0,
+      "exactMatch": true
+    }
+  ],
+  "nativeRepair": {
+    "repairRequestedAt": "2026-12-11T18:16:21.700Z",
+    "repairObservedAt": "2026-12-11T18:17:51.100Z",
+    "observedUpperWallMs": 89400,
+    "definition": "Time from UI send until first observed final result; includes UI/deferred transport and observation delay, not pure model/tool execution",
+    "actionCalls": 8,
+    "discoveryCalls": 3,
+    "totalMcpCalls": 11
+  },
+  "nativeObservedRows": [
+    1000,
+    10000
+  ],
+  "nativeDownloadedRows": [
+    1000
+  ],
+  "operatorDecisions": {
+    "dnaApproval": 1,
+    "initialActivation": 1,
+    "directAgentAuthorization": 1,
+    "definition": "3 explicit gate decisions exercised by test operator under existing user authorization; no additional human replies requested",
+    "additionalHumanReplies": 0
+  },
+  "unchangedProduct": true,
+  "tests": {
+    "pass": 51,
+    "fail": 0
+  },
+  "limits": [
+    "UI cap declared 10000 rows / 4 MiB; only valid volumes up to 10000 exercised",
+    "MCP import 4000 characters; representative 100-row file rejected locally, full files loaded through UI",
+    "diagnose returns first 5 issues, get_results previews first 5 rows; discrepancy counts from full local verifier",
+    "negative datasets fail closed and may stop at first invalid record; no exhaustive invalid-row diagnosis claimed",
+    "native DNA protects sku/qty/unit; additional fields preserved and externally compared, not added to approved DNA",
+    "8-column native table wraps excessively; noncritical presentation limitation left unchanged",
+    "agent repair one observed run, upper wall duration includes deferred transport and observation delay; pure model/tool times not measured",
+    "second scenario verified in core and browser UI, not as separate native Deska session",
+    "native 10000 execution verified; native full CSV download independently checked at 1000; deterministic/browser exports checked up to10000",
+    "no money, XLSX, concurrency, scale above10000 or production SLA claimed"
+  ]
+}

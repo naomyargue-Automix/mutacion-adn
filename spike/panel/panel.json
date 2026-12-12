@@ -1,0 +1,355 @@
+{
+  "schema": 1,
+  "id": "mutacion-adn-spike",
+  "name": "MUTACIÓN + ADN",
+  "version": "0.3.1",
+  "description": "Living Intelligence: enseña procesos CSV, protege reglas y verifica cada evolución.",
+  "author": "MUTACIÓN + ADN",
+  "permissions": [
+    "agent"
+  ],
+  "sdk": 8,
+  "contributes": {
+    "panel": {
+      "entry": "index.html"
+    }
+  },
+  "agent": {
+    "summary": "Inspect, validate and activate workflow candidates against protected rules.",
+    "actions": [
+      {
+        "name": "read_state",
+        "description": "Reads version labels, protected rule summary, active recipe and minimal diagnostics. Never returns complete files.",
+        "kind": "read",
+        "input": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "dnaVersion": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "activeVersion": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "candidateVersion": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "rulesSummary": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "recipeSummary": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "diagnosticSummary": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          },
+          "required": [
+            "dnaVersion",
+            "activeVersion",
+            "candidateVersion",
+            "rulesSummary",
+            "recipeSummary",
+            "diagnosticSummary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "save_candidate",
+        "description": "Saves an allowed candidate. convert_unit reads protected DNA factors per record; accepts no overrides. Validation preserves approved examples.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "recipe": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "enum": [
+                      "select",
+                      "rename",
+                      "reorder",
+                      "cast",
+                      "normalize",
+                      "lookup",
+                      "convert",
+                      "calculate",
+                      "replace",
+                      "convert_unit"
+                    ]
+                  },
+                  "columnsJson": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "from": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "to": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "column": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "type": {
+                    "type": "string",
+                    "maxLength": 16,
+                    "enum": [
+                      "string",
+                      "number",
+                      "integer",
+                      "boolean"
+                    ]
+                  },
+                  "mode": {
+                    "type": "string",
+                    "maxLength": 16,
+                    "enum": [
+                      "trim",
+                      "lower",
+                      "upper",
+                      "trim-lower"
+                    ]
+                  },
+                  "mappingId": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "factor": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "left": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "right": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "operator": {
+                    "type": "string",
+                    "maxLength": 16,
+                    "enum": [
+                      "add",
+                      "multiply"
+                    ]
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "maxLength": 128
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "op"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "mappings": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "key": {
+                    "type": "string",
+                    "maxLength": 128
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "id",
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "recipe"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "validate_candidate",
+        "description": "Runs the independent verifier against the stored candidate and current input.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "activate_candidate",
+        "description": "Activates a candidate only after current independent verification passes.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "rollback_version",
+        "description": "Restores the previous active recipe when it still passes verification.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "teach_examples",
+        "description": "Compare paired small CSV examples. Human approval in Teach required; never approves DNA.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {
+            "original": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "expected": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "original",
+            "expected"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "learn_candidate",
+        "description": "Build initial candidate only from human-approved examples and protected DNA.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "import_csv",
+        "description": "Import a small CSV dataset. Invalidates prior verification.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {
+            "csv": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "csv"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "run_current",
+        "description": "Execute active recipe and independently verify current data.",
+        "kind": "write",
+        "input": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "diagnose",
+        "description": "Read bounded incident evidence, authorized unit factors and active/candidate operations.",
+        "kind": "read",
+        "input": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_results",
+        "description": "Read verdict, bounded result preview and recent generations.",
+        "kind": "read",
+        "input": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+}

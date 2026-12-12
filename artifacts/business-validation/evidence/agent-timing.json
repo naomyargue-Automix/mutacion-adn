@@ -1,0 +1,9 @@
+{
+  "repairRequestedAt": "2026-12-11T18:16:21.700Z",
+  "repairObservedAt": "2026-12-11T18:17:51.100Z",
+  "observedUpperWallMs": 89400,
+  "definition": "Time from UI send until first observed final result; includes UI/deferred transport and observation delay, not pure model/tool execution",
+  "actionCalls": 8,
+  "discoveryCalls": 3,
+  "totalMcpCalls": 11
+}

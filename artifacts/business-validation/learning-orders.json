@@ -1,0 +1,21 @@
+{
+  "rows": 2,
+  "inferenceMs": 6.223000000000013,
+  "recipe": [
+    {
+      "op": "cast",
+      "column": "qty",
+      "type": "integer"
+    }
+  ],
+  "equivalencesProposedBeforeApproval": {
+    "quantity": "qty",
+    "column": "unit",
+    "canonical": "piece",
+    "factors": {
+      "piece": 1,
+      "box": 12
+    }
+  },
+  "method": "new paired CSVs; existing unit policy proposed before approval; approved DNA never edited"
+}

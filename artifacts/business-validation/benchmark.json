@@ -1,0 +1,1549 @@
+{
+  "at": "2026-12-11T18:14:47.636Z",
+  "node": "v24.13.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M1",
+  "repetitions": 5,
+  "clock": "performance.now milliseconds; same host, sequential warm runs; no SDK/render/model included",
+  "learning": {
+    "ordersRecipe": [
+      {
+        "op": "cast",
+        "column": "qty",
+        "type": "integer"
+      }
+    ],
+    "ordersExamples": 1,
+    "adminMs": 0.4491660000000195,
+    "adminExamples": 6,
+    "adminRecipe": [
+      {
+        "op": "normalize",
+        "column": "request",
+        "mode": "trim"
+      },
+      {
+        "op": "replace",
+        "column": "request",
+        "pattern": "-",
+        "value": ""
+      },
+      {
+        "op": "normalize",
+        "column": "request",
+        "mode": "upper"
+      },
+      {
+        "op": "normalize",
+        "column": "applicant",
+        "mode": "trim"
+      },
+      {
+        "op": "normalize",
+        "column": "email",
+        "mode": "trim-lower"
+      },
+      {
+        "op": "normalize",
+        "column": "department",
+        "mode": "trim-lower"
+      },
+      {
+        "op": "cast",
+        "column": "attachments",
+        "type": "integer"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "orders-100-pieces",
+      "rows": 100,
+      "inputBytes": 7760,
+      "outputBytes": 7755,
+      "parseMs": 1.0386249999999961,
+      "baselineProcessingMs": 0.049334000000015976,
+      "baselineError": null,
+      "baselineVerificationMs": 0.7959999999999923,
+      "baselineStatus": "VERIFIED",
+      "detectedDiscrepancies": 0,
+      "discrepantRows": 0,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.12408299999998462,
+          0.05962500000001114,
+          0.06587500000000546,
+          0.05525000000000091,
+          0.0615839999999821
+        ],
+        "median": 0.0615839999999821,
+        "min": 0.05525000000000091,
+        "max": 0.12408299999998462
+      },
+      "verificationMs": {
+        "samples": [
+          0.14204199999997513,
+          0.12008300000002237,
+          0.1220000000000141,
+          0.14020800000000122,
+          0.14179200000000947
+        ],
+        "median": 0.14020800000000122,
+        "min": 0.12008300000002237,
+        "max": 0.14204199999997513
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 1.1504999999999939,
+      "activationWorkflowMs": 0.5685000000000002,
+      "exportMs": 0.23491599999999835,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-100-boxes",
+      "rows": 100,
+      "inputBytes": 7560,
+      "outputBytes": 7864,
+      "parseMs": 0.21366599999998925,
+      "baselineProcessingMs": 0.04120799999998326,
+      "baselineError": null,
+      "baselineVerificationMs": 0.20345900000000938,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 200,
+      "discrepantRows": 100,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.06424999999998704,
+          0.062375000000002956,
+          0.06008299999999167,
+          0.06187499999998636,
+          0.06033299999998576
+        ],
+        "median": 0.06187499999998636,
+        "min": 0.06008299999999167,
+        "max": 0.06424999999998704
+      },
+      "verificationMs": {
+        "samples": [
+          0.13420899999999847,
+          0.13137500000001978,
+          0.1328749999999843,
+          0.1301249999999925,
+          0.13391699999999673
+        ],
+        "median": 0.1328749999999843,
+        "min": 0.1301249999999925,
+        "max": 0.13420899999999847
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 0.3900420000000224,
+      "activationWorkflowMs": 0.7120000000000175,
+      "exportMs": 0.11654100000001222,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-100-mixed",
+      "rows": 100,
+      "inputBytes": 7692,
+      "outputBytes": 7791,
+      "parseMs": 0.1774170000000197,
+      "baselineProcessingMs": 0.035916999999983545,
+      "baselineError": null,
+      "baselineVerificationMs": 0.09774999999999068,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 68,
+      "discrepantRows": 34,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.06800000000001205,
+          0.049334000000015976,
+          0.04662500000000591,
+          0.05112500000001319,
+          0.048459000000008245
+        ],
+        "median": 0.049334000000015976,
+        "min": 0.04662500000000591,
+        "max": 0.06800000000001205
+      },
+      "verificationMs": {
+        "samples": [
+          0.08554099999997788,
+          0.07737499999998931,
+          0.07783299999999826,
+          0.21354199999998968,
+          0.07420799999999872
+        ],
+        "median": 0.07783299999999826,
+        "min": 0.07420799999999872,
+        "max": 0.21354199999998968
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 0.23441700000000765,
+      "activationWorkflowMs": 0.32766700000001947,
+      "exportMs": 0.06679099999999494,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-100-format",
+      "rows": 100,
+      "inputBytes": 8092,
+      "outputBytes": 7791,
+      "parseMs": 0.16049999999998477,
+      "baselineProcessingMs": 0.024249999999994998,
+      "baselineError": null,
+      "baselineVerificationMs": 0.05012500000000841,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 68,
+      "discrepantRows": 34,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.2797499999999786,
+          0.03408300000000963,
+          0.033125000000012506,
+          0.033124999999984084,
+          0.033124999999984084
+        ],
+        "median": 0.033125000000012506,
+        "min": 0.033124999999984084,
+        "max": 0.2797499999999786
+      },
+      "verificationMs": {
+        "samples": [
+          0.03787500000001387,
+          0.03725000000000023,
+          0.036875000000009095,
+          0.03670799999997598,
+          0.036458000000010315
+        ],
+        "median": 0.036875000000009095,
+        "min": 0.036458000000010315,
+        "max": 0.03787500000001387
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 0.2221670000000131,
+      "activationWorkflowMs": 0.32850000000001955,
+      "exportMs": 0.06800000000001205,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-100-blank",
+      "rows": 100,
+      "inputBytes": 7688,
+      "outputBytes": 0,
+      "parseMs": 0.15204200000002288,
+      "baselineProcessingMs": 0.022249999999985448,
+      "baselineError": null,
+      "baselineVerificationMs": 0.060624999999987494,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 2,
+      "processingMs": {
+        "samples": [
+          0.03812500000000796,
+          0.03362500000000068,
+          0.03341700000001424,
+          0.033542000000011285,
+          0.03341699999998582
+        ],
+        "median": 0.033542000000011285,
+        "min": 0.03341699999998582,
+        "max": 0.03812500000000796
+      },
+      "verificationMs": {
+        "samples": [
+          0.028291999999993322,
+          0.023875000000003865,
+          0.02404099999998266,
+          0.024082999999990307,
+          0.023540999999994483
+        ],
+        "median": 0.02404099999998266,
+        "min": 0.023540999999994483,
+        "max": 0.028291999999993322
+      },
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 0.22612499999999613,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-100-invalid",
+      "rows": 100,
+      "inputBytes": 7710,
+      "outputBytes": 0,
+      "parseMs": 0.1419999999999959,
+      "baselineProcessingMs": 0.031458999999983916,
+      "baselineError": "invalid cast: qty",
+      "baselineVerificationMs": null,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": null,
+      "discrepantRows": null,
+      "injectedInvalidRows": 2,
+      "processingMs": {
+        "samples": [
+          0.016291999999992868,
+          0.01187500000000341,
+          0.01083300000001941,
+          0.010707999999993945,
+          0.010625000000004547
+        ],
+        "median": 0.01083300000001941,
+        "min": 0.010625000000004547,
+        "max": 0.016291999999992868
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 0.15737500000000182,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-100-unknown-unit",
+      "rows": 100,
+      "inputBytes": 7696,
+      "outputBytes": 0,
+      "parseMs": 0.14637500000000614,
+      "baselineProcessingMs": 0.029625000000010004,
+      "baselineError": null,
+      "baselineVerificationMs": 0.027541000000013582,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 2,
+      "processingMs": {
+        "samples": [
+          0.046165999999999485,
+          0.0352500000000191,
+          0.03612499999999841,
+          0.03362500000000068,
+          0.03341700000001424
+        ],
+        "median": 0.0352500000000191,
+        "min": 0.03341700000001424,
+        "max": 0.046165999999999485
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 0.18158299999998917,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-100-unit-format",
+      "rows": 100,
+      "inputBytes": 7692,
+      "outputBytes": 0,
+      "parseMs": 0.1419999999999959,
+      "baselineProcessingMs": 0.031167000000010603,
+      "baselineError": null,
+      "baselineVerificationMs": 0.025708000000008724,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 2,
+      "processingMs": {
+        "samples": [
+          0.03520900000000893,
+          0.03333299999999895,
+          0.03350000000000364,
+          0.04504199999999514,
+          0.033999999999991815
+        ],
+        "median": 0.033999999999991815,
+        "min": 0.03333299999999895,
+        "max": 0.04504199999999514
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 0.48091700000000515,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-1000-pieces",
+      "rows": 1000,
+      "inputBytes": 77085,
+      "outputBytes": 77080,
+      "parseMs": 1.8360000000000127,
+      "baselineProcessingMs": 0.1837500000000034,
+      "baselineError": null,
+      "baselineVerificationMs": 0.9639999999999986,
+      "baselineStatus": "VERIFIED",
+      "detectedDiscrepancies": 0,
+      "discrepantRows": 0,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.47870900000000915,
+          0.47237499999999955,
+          0.3345830000000092,
+          0.5207080000000133,
+          0.31083399999999983
+        ],
+        "median": 0.47237499999999955,
+        "min": 0.31083399999999983,
+        "max": 0.5207080000000133
+      },
+      "verificationMs": {
+        "samples": [
+          2.781624999999991,
+          0.4314579999999921,
+          0.43062499999999204,
+          0.3546659999999804,
+          0.3461250000000007
+        ],
+        "median": 0.43062499999999204,
+        "min": 0.3461250000000007,
+        "max": 2.781624999999991
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 2.179374999999993,
+      "activationWorkflowMs": 6.703167000000008,
+      "exportMs": 0.6741250000000036,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-1000-boxes",
+      "rows": 1000,
+      "inputBytes": 75085,
+      "outputBytes": 78198,
+      "parseMs": 2.388165999999984,
+      "baselineProcessingMs": 0.3560410000000047,
+      "baselineError": null,
+      "baselineVerificationMs": 1.0142079999999964,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 2000,
+      "discrepantRows": 1000,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.5758749999999964,
+          0.7021249999999952,
+          0.7947910000000036,
+          0.7693330000000174,
+          0.6326660000000004
+        ],
+        "median": 0.7021249999999952,
+        "min": 0.5758749999999964,
+        "max": 0.7947910000000036
+      },
+      "verificationMs": {
+        "samples": [
+          0.9059579999999983,
+          1.156458999999984,
+          1.469583,
+          0.9556249999999977,
+          1.2735420000000204
+        ],
+        "median": 1.156458999999984,
+        "min": 0.9059579999999983,
+        "max": 1.469583
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 4.340416000000005,
+      "activationWorkflowMs": 4.891957999999988,
+      "exportMs": 1.1052080000000046,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-1000-mixed",
+      "rows": 1000,
+      "inputBytes": 76417,
+      "outputBytes": 77455,
+      "parseMs": 1.5527500000000032,
+      "baselineProcessingMs": 0.2775829999999928,
+      "baselineError": null,
+      "baselineVerificationMs": 1.5432089999999903,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 668,
+      "discrepantRows": 334,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.4429590000000303,
+          0.3365000000000009,
+          0.331833999999958,
+          0.4052920000000313,
+          0.3575829999999769
+        ],
+        "median": 0.3575829999999769,
+        "min": 0.331833999999958,
+        "max": 0.4429590000000303
+      },
+      "verificationMs": {
+        "samples": [
+          0.8799589999999853,
+          0.8787910000000352,
+          0.9018330000000105,
+          0.9646660000000224,
+          0.8758750000000077
+        ],
+        "median": 0.8799589999999853,
+        "min": 0.8758750000000077,
+        "max": 0.9646660000000224
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 2.947499999999991,
+      "activationWorkflowMs": 3.085458000000017,
+      "exportMs": 0.6607500000000073,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-1000-format",
+      "rows": 1000,
+      "inputBytes": 80417,
+      "outputBytes": 77455,
+      "parseMs": 1.4752079999999523,
+      "baselineProcessingMs": 0.19845800000001645,
+      "baselineError": null,
+      "baselineVerificationMs": 0.5500830000000292,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 668,
+      "discrepantRows": 334,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.3512499999999932,
+          0.3856670000000122,
+          0.3049579999999992,
+          0.41804199999995717,
+          0.40741700000000947
+        ],
+        "median": 0.3856670000000122,
+        "min": 0.3049579999999992,
+        "max": 0.41804199999995717
+      },
+      "verificationMs": {
+        "samples": [
+          0.5410829999999578,
+          0.7457499999999868,
+          0.3450419999999781,
+          0.32654099999996333,
+          0.35770899999999983
+        ],
+        "median": 0.35770899999999983,
+        "min": 0.32654099999996333,
+        "max": 0.7457499999999868
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 2.0012499999999704,
+      "activationWorkflowMs": 2.8534159999999815,
+      "exportMs": 0.5537919999999872,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-1000-blank",
+      "rows": 1000,
+      "inputBytes": 76391,
+      "outputBytes": 0,
+      "parseMs": 1.1594589999999698,
+      "baselineProcessingMs": 0.15774999999996453,
+      "baselineError": null,
+      "baselineVerificationMs": 0.16183300000000145,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 11,
+      "processingMs": {
+        "samples": [
+          0.3265419999999608,
+          0.2937500000000455,
+          0.294208000000026,
+          0.29370899999997846,
+          0.3054169999999772
+        ],
+        "median": 0.294208000000026,
+        "min": 0.29370899999997846,
+        "max": 0.3265419999999608
+      },
+      "verificationMs": {
+        "samples": [
+          0.13616700000000037,
+          0.1367089999999962,
+          0.13941699999998036,
+          0.14904100000001108,
+          0.1599170000000072
+        ],
+        "median": 0.13941699999998036,
+        "min": 0.13616700000000037,
+        "max": 0.1599170000000072
+      },
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 1.2022079999999846,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-1000-invalid",
+      "rows": 1000,
+      "inputBytes": 76512,
+      "outputBytes": 0,
+      "parseMs": 1.1832500000000437,
+      "baselineProcessingMs": 0.05912499999999454,
+      "baselineError": "invalid cast: qty",
+      "baselineVerificationMs": null,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": null,
+      "discrepantRows": null,
+      "injectedInvalidRows": 11,
+      "processingMs": {
+        "samples": [
+          0.0407910000000129,
+          0.03854200000000674,
+          0.037332999999989624,
+          0.03733400000004394,
+          0.037082999999995536
+        ],
+        "median": 0.03733400000004394,
+        "min": 0.037082999999995536,
+        "max": 0.0407910000000129
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 1.0969579999999723,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-1000-unknown-unit",
+      "rows": 1000,
+      "inputBytes": 76436,
+      "outputBytes": 0,
+      "parseMs": 1.1795000000000186,
+      "baselineProcessingMs": 0.17637500000000728,
+      "baselineError": null,
+      "baselineVerificationMs": 0.15237499999994952,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 11,
+      "processingMs": {
+        "samples": [
+          0.18320899999997664,
+          0.166499999999985,
+          0.16329099999995833,
+          0.5260000000000105,
+          0.1570000000000391
+        ],
+        "median": 0.166499999999985,
+        "min": 0.1570000000000391,
+        "max": 0.5260000000000105
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 1.2418749999999932,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-1000-unit-format",
+      "rows": 1000,
+      "inputBytes": 76414,
+      "outputBytes": 0,
+      "parseMs": 1.1664589999999748,
+      "baselineProcessingMs": 0.15570800000000418,
+      "baselineError": null,
+      "baselineVerificationMs": 0.13091600000001336,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 11,
+      "processingMs": {
+        "samples": [
+          0.1665830000000028,
+          0.15720800000002555,
+          0.17466699999999946,
+          0.16312499999997954,
+          0.16079200000001492
+        ],
+        "median": 0.16312499999997954,
+        "min": 0.15720800000002555,
+        "max": 0.17466699999999946
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 1.2425420000000145,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-5000-pieces",
+      "rows": 5000,
+      "inputBytes": 385212,
+      "outputBytes": 385207,
+      "parseMs": 6.583792000000017,
+      "baselineProcessingMs": 0.8691249999999968,
+      "baselineError": null,
+      "baselineVerificationMs": 1.3374999999999773,
+      "baselineStatus": "VERIFIED",
+      "detectedDiscrepancies": 0,
+      "discrepantRows": 0,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          1.492166999999995,
+          1.421875,
+          1.435541999999998,
+          1.411958000000027,
+          1.4238339999999994
+        ],
+        "median": 1.4238339999999994,
+        "min": 1.411958000000027,
+        "max": 1.492166999999995
+      },
+      "verificationMs": {
+        "samples": [
+          2.0476249999999823,
+          1.0345000000000368,
+          1.0335830000000215,
+          1.5220830000000092,
+          0.9726249999999936
+        ],
+        "median": 1.0345000000000368,
+        "min": 0.9726249999999936,
+        "max": 2.0476249999999823
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 7.7003330000000005,
+      "activationWorkflowMs": 14.351625000000013,
+      "exportMs": 3.0054170000000227,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-5000-boxes",
+      "rows": 5000,
+      "inputBytes": 375212,
+      "outputBytes": 390775,
+      "parseMs": 6.523500000000013,
+      "baselineProcessingMs": 1.4357909999999947,
+      "baselineError": null,
+      "baselineVerificationMs": 2.1145419999999717,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 10000,
+      "discrepantRows": 5000,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          2.1125000000000114,
+          1.971667000000025,
+          1.4355840000000057,
+          1.384208000000001,
+          1.4070409999999924
+        ],
+        "median": 1.4355840000000057,
+        "min": 1.384208000000001,
+        "max": 2.1125000000000114
+      },
+      "verificationMs": {
+        "samples": [
+          2.4642090000000394,
+          3.08058299999999,
+          0.9801669999999945,
+          0.975832999999966,
+          1.1756670000000327
+        ],
+        "median": 1.1756670000000327,
+        "min": 0.975832999999966,
+        "max": 3.08058299999999
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 7.5877080000000205,
+      "activationWorkflowMs": 14.079165999999987,
+      "exportMs": 2.961999999999989,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-5000-mixed",
+      "rows": 5000,
+      "inputBytes": 381878,
+      "outputBytes": 387070,
+      "parseMs": 10.010416999999961,
+      "baselineProcessingMs": 1.5465000000000373,
+      "baselineError": null,
+      "baselineVerificationMs": 1.7704580000000192,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 3334,
+      "discrepantRows": 1667,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          1.8525829999999814,
+          3.12829099999999,
+          2.5909160000000497,
+          7.152958000000012,
+          1.4758750000000305
+        ],
+        "median": 2.5909160000000497,
+        "min": 1.4758750000000305,
+        "max": 7.152958000000012
+      },
+      "verificationMs": {
+        "samples": [
+          2.148666999999989,
+          2.340750000000014,
+          3.5203750000000014,
+          1.0854160000000093,
+          1.068916999999999
+        ],
+        "median": 2.148666999999989,
+        "min": 1.068916999999999,
+        "max": 3.5203750000000014
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 7.980000000000018,
+      "activationWorkflowMs": 13.55070799999993,
+      "exportMs": 3.8377080000000205,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-5000-format",
+      "rows": 5000,
+      "inputBytes": 401878,
+      "outputBytes": 387070,
+      "parseMs": 6.143165999999951,
+      "baselineProcessingMs": 1.9053339999999253,
+      "baselineError": null,
+      "baselineVerificationMs": 2.395832999999925,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 3334,
+      "discrepantRows": 1667,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          2.678709000000026,
+          2.2275829999999814,
+          2.1432499999999663,
+          2.6737090000000308,
+          2.114708999999948
+        ],
+        "median": 2.2275829999999814,
+        "min": 2.114708999999948,
+        "max": 2.678709000000026
+      },
+      "verificationMs": {
+        "samples": [
+          2.011583000000087,
+          2.0022920000000113,
+          1.915124999999989,
+          2.3037499999999227,
+          1.7487080000000788
+        ],
+        "median": 2.0022920000000113,
+        "min": 1.7487080000000788,
+        "max": 2.3037499999999227
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 10.004957999999988,
+      "activationWorkflowMs": 13.008958000000007,
+      "exportMs": 3.695333000000005,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-5000-blank",
+      "rows": 5000,
+      "inputBytes": 381757,
+      "outputBytes": 0,
+      "parseMs": 7.664458999999965,
+      "baselineProcessingMs": 1.3863750000000437,
+      "baselineError": null,
+      "baselineVerificationMs": 0.8329160000000684,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 52,
+      "processingMs": {
+        "samples": [
+          2.0103330000000597,
+          2.2414159999999583,
+          1.8581249999999727,
+          1.419040999999993,
+          1.3793749999999818
+        ],
+        "median": 1.8581249999999727,
+        "min": 1.3793749999999818,
+        "max": 2.2414159999999583
+      },
+      "verificationMs": {
+        "samples": [
+          0.8980830000000424,
+          1.33400000000006,
+          1.8023339999999735,
+          0.5840829999999642,
+          0.5737919999999122
+        ],
+        "median": 0.8980830000000424,
+        "min": 0.5737919999999122,
+        "max": 1.8023339999999735
+      },
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 5.02537499999994,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-5000-invalid",
+      "rows": 5000,
+      "inputBytes": 382329,
+      "outputBytes": 0,
+      "parseMs": 5.981292000000053,
+      "baselineProcessingMs": 0.44049999999992906,
+      "baselineError": "invalid cast: qty",
+      "baselineVerificationMs": null,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": null,
+      "discrepantRows": null,
+      "injectedInvalidRows": 52,
+      "processingMs": {
+        "samples": [
+          0.218166999999994,
+          0.20804099999998016,
+          0.20337499999993724,
+          0.2222910000000411,
+          0.2447500000000673
+        ],
+        "median": 0.218166999999994,
+        "min": 0.20337499999993724,
+        "max": 0.2447500000000673
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 5.824791000000005,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-5000-unknown-unit",
+      "rows": 5000,
+      "inputBytes": 381966,
+      "outputBytes": 0,
+      "parseMs": 6.526541000000066,
+      "baselineProcessingMs": 1.0995829999999387,
+      "baselineError": null,
+      "baselineVerificationMs": 1.1672079999999596,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 52,
+      "processingMs": {
+        "samples": [
+          1.083250000000021,
+          1.0707079999999678,
+          1.2378330000000233,
+          1.018624999999929,
+          0.898584000000028
+        ],
+        "median": 1.0707079999999678,
+        "min": 0.898584000000028,
+        "max": 1.2378330000000233
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 7.524916999999959,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-5000-unit-format",
+      "rows": 5000,
+      "inputBytes": 381862,
+      "outputBytes": 0,
+      "parseMs": 6.029457999999977,
+      "baselineProcessingMs": 0.961667000000034,
+      "baselineError": null,
+      "baselineVerificationMs": 0.7119999999999891,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 52,
+      "processingMs": {
+        "samples": [
+          0.9192500000000337,
+          1.0338339999999562,
+          1.024167000000034,
+          0.886792000000014,
+          0.8662090000000262
+        ],
+        "median": 0.9192500000000337,
+        "min": 0.8662090000000262,
+        "max": 1.0338339999999562
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 7.708167000000003,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-10000-pieces",
+      "rows": 10000,
+      "inputBytes": 770345,
+      "outputBytes": 770340,
+      "parseMs": 15.451374999999985,
+      "baselineProcessingMs": 3.991290999999933,
+      "baselineError": null,
+      "baselineVerificationMs": 8.45108300000004,
+      "baselineStatus": "VERIFIED",
+      "detectedDiscrepancies": 0,
+      "discrepantRows": 0,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          2.8971250000000737,
+          2.8414999999999964,
+          2.8279999999999745,
+          2.858459000000039,
+          3.1823329999999714
+        ],
+        "median": 2.858459000000039,
+        "min": 2.8279999999999745,
+        "max": 3.1823329999999714
+      },
+      "verificationMs": {
+        "samples": [
+          2.046958000000018,
+          2.002749999999992,
+          2.0918750000000728,
+          2.088416999999936,
+          2.3088750000000573
+        ],
+        "median": 2.088416999999936,
+        "min": 2.002749999999992,
+        "max": 2.3088750000000573
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 18.21183300000007,
+      "activationWorkflowMs": 25.117208000000005,
+      "exportMs": 5.924792000000025,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-10000-boxes",
+      "rows": 10000,
+      "inputBytes": 750345,
+      "outputBytes": 781507,
+      "parseMs": 12.287208000000078,
+      "baselineProcessingMs": 3.058667000000014,
+      "baselineError": null,
+      "baselineVerificationMs": 5.658125000000041,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 20000,
+      "discrepantRows": 10000,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          5.3856250000000045,
+          2.8555840000000217,
+          3.089166999999975,
+          2.913874999999962,
+          2.8293330000000196
+        ],
+        "median": 2.913874999999962,
+        "min": 2.8293330000000196,
+        "max": 5.3856250000000045
+      },
+      "verificationMs": {
+        "samples": [
+          6.1068330000000515,
+          1.9940000000000282,
+          2.2528330000000096,
+          2.062624999999912,
+          1.9934590000000298
+        ],
+        "median": 2.062624999999912,
+        "min": 1.9934590000000298,
+        "max": 6.1068330000000515
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 18.335417000000007,
+      "activationWorkflowMs": 25.185917000000018,
+      "exportMs": 10.704875000000015,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-10000-mixed",
+      "rows": 10000,
+      "inputBytes": 763677,
+      "outputBytes": 774059,
+      "parseMs": 14.457583,
+      "baselineProcessingMs": 5.323832999999922,
+      "baselineError": null,
+      "baselineVerificationMs": 9.036083999999846,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 6668,
+      "discrepantRows": 3334,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          5.4612090000000535,
+          5.647709000000077,
+          3.0787499999999,
+          2.9021249999998417,
+          3.17712500000016
+        ],
+        "median": 3.17712500000016,
+        "min": 2.9021249999998417,
+        "max": 5.647709000000077
+      },
+      "verificationMs": {
+        "samples": [
+          5.516750000000002,
+          7.254958999999872,
+          2.140374999999949,
+          2.139415999999983,
+          2.2174159999999574
+        ],
+        "median": 2.2174159999999574,
+        "min": 2.139415999999983,
+        "max": 7.254958999999872
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 17.2935829999999,
+      "activationWorkflowMs": 30.457875000000058,
+      "exportMs": 5.201125000000047,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-10000-format",
+      "rows": 10000,
+      "inputBytes": 803677,
+      "outputBytes": 774059,
+      "parseMs": 13.673749999999927,
+      "baselineProcessingMs": 4.8722499999998945,
+      "baselineError": null,
+      "baselineVerificationMs": 7.688999999999851,
+      "baselineStatus": "FAILED",
+      "detectedDiscrepancies": 6668,
+      "discrepantRows": 3334,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          4.487666999999874,
+          3.263500000000022,
+          3.020374999999831,
+          5.839207999999871,
+          3.0511249999999563
+        ],
+        "median": 3.263500000000022,
+        "min": 3.020374999999831,
+        "max": 5.839207999999871
+      },
+      "verificationMs": {
+        "samples": [
+          2.533584000000019,
+          2.493249999999989,
+          2.151249999999891,
+          2.4554579999999078,
+          2.4894580000000133
+        ],
+        "median": 2.4894580000000133,
+        "min": 2.151249999999891,
+        "max": 2.533584000000019
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 22.013165999999956,
+      "activationWorkflowMs": 27.54325000000017,
+      "exportMs": 6.347915999999941,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-10000-blank",
+      "rows": 10000,
+      "inputBytes": 763447,
+      "outputBytes": 0,
+      "parseMs": 12.776916000000028,
+      "baselineProcessingMs": 4.0942079999999805,
+      "baselineError": null,
+      "baselineVerificationMs": 2.3793329999998605,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 104,
+      "processingMs": {
+        "samples": [
+          5.136166999999887,
+          8.862374999999929,
+          2.8256669999998394,
+          2.842583999999988,
+          2.9397080000001097
+        ],
+        "median": 2.9397080000001097,
+        "min": 2.8256669999998394,
+        "max": 8.862374999999929
+      },
+      "verificationMs": {
+        "samples": [
+          3.0479579999998805,
+          1.193667000000005,
+          1.183041000000003,
+          1.2297080000000733,
+          1.1909579999999096
+        ],
+        "median": 1.193667000000005,
+        "min": 1.183041000000003,
+        "max": 3.0479579999998805
+      },
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 10.076874999999973,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-10000-invalid",
+      "rows": 10000,
+      "inputBytes": 764591,
+      "outputBytes": 0,
+      "parseMs": 13.03691600000002,
+      "baselineProcessingMs": 1.818292000000156,
+      "baselineError": "invalid cast: qty",
+      "baselineVerificationMs": null,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": null,
+      "discrepantRows": null,
+      "injectedInvalidRows": 104,
+      "processingMs": {
+        "samples": [
+          2.530999999999949,
+          0.25858400000015536,
+          0.231708000000026,
+          0.23120800000015151,
+          0.2307499999999436
+        ],
+        "median": 0.231708000000026,
+        "min": 0.2307499999999436,
+        "max": 2.530999999999949
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 10.38195799999994,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-10000-unknown-unit",
+      "rows": 10000,
+      "inputBytes": 763851,
+      "outputBytes": 0,
+      "parseMs": 12.614082999999937,
+      "baselineProcessingMs": 3.5559169999999085,
+      "baselineError": null,
+      "baselineVerificationMs": 3.160959000000048,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 104,
+      "processingMs": {
+        "samples": [
+          4.006333000000041,
+          3.1563330000001315,
+          3.136166000000003,
+          3.4157500000001164,
+          6.911415999999917
+        ],
+        "median": 3.4157500000001164,
+        "min": 3.136166000000003,
+        "max": 6.911415999999917
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 13.812624999999798,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "orders-10000-unit-format",
+      "rows": 10000,
+      "inputBytes": 763643,
+      "outputBytes": 0,
+      "parseMs": 13.801833999999872,
+      "baselineProcessingMs": 5.132749999999987,
+      "baselineError": null,
+      "baselineVerificationMs": 3.0986249999998563,
+      "baselineStatus": "UNVERIFIED",
+      "detectedDiscrepancies": 1,
+      "discrepantRows": 1,
+      "injectedInvalidRows": 104,
+      "processingMs": {
+        "samples": [
+          3.9918749999999363,
+          4.67491700000005,
+          5.481999999999971,
+          3.7954580000000533,
+          3.2873749999998836
+        ],
+        "median": 3.9918749999999363,
+        "min": 3.2873749999998836,
+        "max": 5.481999999999971
+      },
+      "verificationMs": null,
+      "result": "UNVERIFIED",
+      "validationWorkflowMs": 14.5931250000001,
+      "activationWorkflowMs": null,
+      "exportMs": null,
+      "exactMatch": null,
+      "blocked": true,
+      "agentRepairMs": null
+    },
+    {
+      "name": "admin-100",
+      "rows": 100,
+      "inputBytes": 8350,
+      "outputBytes": 7311,
+      "parseMs": 0.13025000000016007,
+      "baselineProcessingMs": 0.1680829999997968,
+      "baselineError": null,
+      "baselineVerificationMs": 0.27387500000008913,
+      "baselineStatus": "VERIFIED",
+      "detectedDiscrepancies": 0,
+      "discrepantRows": 0,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.08779099999992468,
+          0.08512499999983447,
+          0.08420799999998962,
+          0.09333300000002964,
+          0.08808299999986957
+        ],
+        "median": 0.08779099999992468,
+        "min": 0.08420799999998962,
+        "max": 0.09333300000002964
+      },
+      "verificationMs": {
+        "samples": [
+          0.1632919999999558,
+          0.16070800000011332,
+          0.1599580000001879,
+          0.21491599999990285,
+          0.16458299999999326
+        ],
+        "median": 0.1632919999999558,
+        "min": 0.1599580000001879,
+        "max": 0.21491599999990285
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 0.5455410000001848,
+      "activationWorkflowMs": 0.6290409999999156,
+      "exportMs": 0.05404199999998127,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "admin-1000",
+      "rows": 1000,
+      "inputBytes": 83671,
+      "outputBytes": 73332,
+      "parseMs": 1.0920419999999922,
+      "baselineProcessingMs": 0.8409580000000005,
+      "baselineError": null,
+      "baselineVerificationMs": 0.8488330000000133,
+      "baselineStatus": "VERIFIED",
+      "detectedDiscrepancies": 0,
+      "discrepantRows": 0,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          0.7917090000000826,
+          0.8048750000000382,
+          0.7825829999999314,
+          0.785665999999992,
+          0.7826660000000629
+        ],
+        "median": 0.785665999999992,
+        "min": 0.7825829999999314,
+        "max": 0.8048750000000382
+      },
+      "verificationMs": {
+        "samples": [
+          0.8305000000000291,
+          0.8033329999998386,
+          0.7914170000001377,
+          0.7964580000000296,
+          0.8226669999999103
+        ],
+        "median": 0.8033329999998386,
+        "min": 0.7914170000001377,
+        "max": 0.8305000000000291
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 2.8193750000000364,
+      "activationWorkflowMs": 3.5127910000001066,
+      "exportMs": 0.428333000000066,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "admin-5000",
+      "rows": 5000,
+      "inputBytes": 422326,
+      "outputBytes": 370653,
+      "parseMs": 5.444292000000132,
+      "baselineProcessingMs": 5.569250000000011,
+      "baselineError": null,
+      "baselineVerificationMs": 5.659290999999939,
+      "baselineStatus": "VERIFIED",
+      "detectedDiscrepancies": 0,
+      "discrepantRows": 0,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          3.882374999999911,
+          3.9709580000001097,
+          3.8942910000000666,
+          4.057958000000099,
+          3.891792000000123
+        ],
+        "median": 3.8942910000000666,
+        "min": 3.882374999999911,
+        "max": 4.057958000000099
+      },
+      "verificationMs": {
+        "samples": [
+          3.0599170000000413,
+          3.016750000000002,
+          3.0045419999999012,
+          3.0517500000000837,
+          3.025000000000091
+        ],
+        "median": 3.025000000000091,
+        "min": 3.0045419999999012,
+        "max": 3.0599170000000413
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 11.589291999999887,
+      "activationWorkflowMs": 18.14887500000009,
+      "exportMs": 2.177208000000064,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    },
+    {
+      "name": "admin-10000",
+      "rows": 10000,
+      "inputBytes": 845692,
+      "outputBytes": 742353,
+      "parseMs": 12.463750000000118,
+      "baselineProcessingMs": 17.562165999999934,
+      "baselineError": null,
+      "baselineVerificationMs": 6.4806250000001455,
+      "baselineStatus": "VERIFIED",
+      "detectedDiscrepancies": 0,
+      "discrepantRows": 0,
+      "injectedInvalidRows": 0,
+      "processingMs": {
+        "samples": [
+          9.272666000000072,
+          8.350916000000097,
+          10.542249999999967,
+          8.231250000000045,
+          7.9096250000000055
+        ],
+        "median": 8.350916000000097,
+        "min": 7.9096250000000055,
+        "max": 10.542249999999967
+      },
+      "verificationMs": {
+        "samples": [
+          7.731416999999965,
+          6.311958000000004,
+          7.1375000000000455,
+          6.05558300000007,
+          6.062208000000055
+        ],
+        "median": 6.311958000000004,
+        "min": 6.05558300000007,
+        "max": 7.731416999999965
+      },
+      "result": "VERIFIED",
+      "validationWorkflowMs": 24.968624999999975,
+      "activationWorkflowMs": 31.473334000000023,
+      "exportMs": 4.644167000000152,
+      "exactMatch": true,
+      "blocked": false,
+      "agentRepairMs": null
+    }
+  ]
+}

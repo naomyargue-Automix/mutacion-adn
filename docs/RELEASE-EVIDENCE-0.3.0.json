@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-11",
+  "version": "0.3.0",
+  "scope": "Frozen synthetic units demo; not general production certification",
+  "productFilesChanged": false,
+  "sourceTests": {
+    "pass": 51,
+    "fail": 0
+  },
+  "cleanPublicCopyTests": {
+    "pass": 51,
+    "fail": 0
+  },
+  "cleanBenchmark": {
+    "files": 20,
+    "records": 80500,
+    "cells": 611800,
+    "mismatches": 0,
+    "accuracy": 1.0,
+    "checker": "Python csv.DictReader; exact ordered dictionaries; expected generated without product code"
+  },
+  "installation": {
+    "host": "Deska Desktop 2.10.0",
+    "method": "Marketplace / Mis paneles / Crear un panel / Cargar una carpeta",
+    "runtimeFileCount": 11,
+    "stateBeforeTeaching": "No approved DNA, active or candidate recipe; read_state through native Try an action",
+    "permissionOff": "permission_denied: The person has not allowed that panel's MCP.",
+    "permissionOn": "read_state returned empty state successfully",
+    "externalNetworkHosts": [],
+    "marketplacePublished": false
+  },
+  "nativeReproduction": {
+    "newCleanPackage": true,
+    "rows": 1000,
+    "sameIncidentData": true,
+    "beforeFirstRow": {
+      "qty": 44,
+      "unit": "box"
+    },
+    "protectedExpectedFirstRow": {
+      "qty": 528,
+      "unit": "piece"
+    },
+    "agentRecipe": [
+      "cast(qty,integer)",
+      "convert_unit"
+    ],
+    "status": "VERIFIED",
+    "dnaChangedByAgent": false,
+    "sourcesOrTestsEditedByAgent": false,
+    "actionCalls": 8,
+    "downloadedRows": 1000,
+    "independentExactMatch": true,
+    "downloadSha256": "f34db415b7cb2474afe68d0372fce32eb4ad0bc2f893cef9cd8da12d62ed1731",
+    "forcedReload": "Recovered generation 2, approved DNA, 1000 verified rows and allowed download"
+  },
+  "privacy": "Explicit allowlist, no raw UI transcripts/screens in public selection, common path/credential scan and independent read-only review",
+  "unresolvedNoncriticalFindings": [
+    "Historical example regressions only enforced for unit DNA",
+    "CSV spreadsheet formulas preserved literally"
+  ],
+  "deliveryBlockers": [
+    "No public repository yet, intentionally",
+    "No publicly accessible two-minute video yet",
+    "Team registration/composition and independent code-start provenance not certified",
+    "Submission not performed"
+  ]
+}

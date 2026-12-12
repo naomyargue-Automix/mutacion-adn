@@ -1,0 +1,28 @@
+{
+  "rows": 1000,
+  "columns": 29,
+  "cellsCompared": 29000,
+  "mismatches": 0,
+  "convertedBoxRows": 334,
+  "preservedPieceRows": 666,
+  "unchangedColumnsPerRow": 27,
+  "nativeExportBytes": 241754,
+  "nativeExportSha256": "74aebd2292882c1b114e0ee2eb885e7201e55aa3f9bee461b7f7dcca060d1e3f",
+  "oracle": "Python csv; quantity=int(original qty)*approved factor; unit=pieza; all other cells copied from original MIXTO; exact column order",
+  "approvedFactors": {
+    "pieza": 1,
+    "caja": 12
+  },
+  "mcp": {
+    "actions": 8,
+    "discoveries": 1,
+    "status": "VERIFIED"
+  },
+  "persistence": "Native force reload recovered generation2, approved DNA, VERIFIED result and resolved incident",
+  "originalHashes": {
+    "PIEZAS": "e86092e57ac3756dd6f6925197c35c35a580798cf0abc10872eeb0067eae3701",
+    "MIXTO": "e2f23943720605795bc82d49ce5e6e828458cea3478050b595ade8aa812e7a05"
+  },
+  "version": "0.3.1",
+  "scope": "Observed synthetic consumer acceptance; source data and native traces remain local"
+}

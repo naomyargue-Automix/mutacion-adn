@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-11",
+  "version": "0.3.1",
+  "status": "Final delivery candidate approved; functionality and Living Intelligence frozen",
+  "tests": {
+    "pass": 58,
+    "fail": 0,
+    "originalTestsPreserved": 51,
+    "evidence": "../artifacts/business-validation/tests-0.3.1.log",
+    "rerunDuringFreeze": false
+  },
+  "consumerAcceptance": {
+    "rows": 1000,
+    "columns": 29,
+    "cellsCompared": 29000,
+    "mismatches": 0,
+    "customEquivalencesConfiguredInUI": true,
+    "humanDNAApproval": true,
+    "realMCPRepair": true,
+    "nativeExportAndPersistence": true,
+    "evidence": "../artifacts/business-validation/consumer-acceptance-0.3.1.json"
+  },
+  "historicalBusinessEvidence": {
+    "version": "0.3.0",
+    "cases": 36,
+    "recordsContrasted": 80500,
+    "cellsContrasted": 611800,
+    "negativesBlocked": 16,
+    "nativeExecutionRows": 10000,
+    "secondAdministrativeProcedure": "Verified in browser; not claimed as native administrative session",
+    "record": "RELEASE-EVIDENCE-0.3.0.json",
+    "newMeasurementsDuringFreeze": false
+  },
+  "installation": {
+    "hostPreviouslyVerified": "Deska 2.10.0",
+    "runtimeFiles": 11,
+    "method": "Load community-panel folder containing panel.json",
+    "freezeCheck": "Exact runtime hashes match native-tested source; no reinstall or repeated workflow during freeze",
+    "sdk": 8,
+    "permissions": [
+      "agent"
+    ]
+  },
+  "privacy": "Explicit selection; source CSVs, raw native traces, screenshots, local backups and personal paths excluded. Common credential/path scanner; not universal security certification.",
+  "backup": "RC0.3.0 retained locally outside public package",
+  "published": false,
+  "limitations": [
+    "Positive integer factors only; exact unit names",
+    "Compact wide-column preview; complete CSV export verified",
+    "Historical regressions outside units and literal CSV formulas remain documented in RELEASE-AUDIT.md"
+  ],
+  "freezePackageVerification": {
+    "publicFiles": 63,
+    "runtimeFiles": 11,
+    "hashesAndManifestAssets": "passed",
+    "matchesPreviouslyNativeTestedRuntime": true,
+    "commonCredentialPersonalPathAndOwnerHostEmailScans": "passed; no matches",
+    "rc030BackupHashesUnchanged": true,
+    "suiteRepeated": false,
+    "reinstalled": false,
+    "published": false
+  }
+}

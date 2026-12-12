@@ -1,0 +1,7 @@
+{
+  "attempt": "local dispatcher import of 100 representative rows",
+  "characters": 7665,
+  "bytes": 7692,
+  "error": "Importación MCP limitada a 4000 caracteres.",
+  "nativeMcpCall": false
+}

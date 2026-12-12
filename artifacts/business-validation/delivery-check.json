@@ -1,0 +1,37 @@
+[
+  {
+    "file": "admin-100.browser.csv",
+    "rows": 100,
+    "bytes": 7311,
+    "mismatches": 0,
+    "exactMatch": true
+  },
+  {
+    "file": "admin-1000.browser.csv",
+    "rows": 1000,
+    "bytes": 73332,
+    "mismatches": 0,
+    "exactMatch": true
+  },
+  {
+    "file": "admin-10000.browser.csv",
+    "rows": 10000,
+    "bytes": 742353,
+    "mismatches": 0,
+    "exactMatch": true
+  },
+  {
+    "file": "admin-5000.browser.csv",
+    "rows": 5000,
+    "bytes": 370653,
+    "mismatches": 0,
+    "exactMatch": true
+  },
+  {
+    "file": "orders-1000-mixed.deska.csv",
+    "rows": 1000,
+    "bytes": 77455,
+    "mismatches": 0,
+    "exactMatch": true
+  }
+]
